@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMS Lead - Tasks</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+body { margin:0; font-family:'Poppins', sans-serif; background:#0f172a; color:#e2e8f0; }
+.dashboard { display:flex; }
+.sidebar { width:220px; background:#1e293b; min-height:100vh; padding:2em 1em; }
+.sidebar h2 { color:#2563eb; margin-bottom:2em; }
+.sidebar ul { list-style:none; padding:0; }
+.sidebar li { margin:1.5em 0; }
+.sidebar a { color:#e2e8f0; text-decoration:none; display:flex; align-items:center; }
+.sidebar a i { margin-right:10px; }
+.sidebar a:hover { color:#2563eb; }
+.sidebar .active a { color:#2563eb; font-weight:bold; }
+.main-content { flex:1; padding:2em; }
+.topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:2em; }
+.btn-primary { background:#2563eb; color:white; padding:8px 16px; border:none; border-radius:6px; cursor:pointer; }
+.table-container { background:#1e293b; padding:1em; border-radius:12px; box-shadow:0 6px 15px rgba(0,0,0,0.3); overflow-x:auto; }
+table { width:100%; border-collapse:collapse; }
+thead { background:#2563eb; }
+th, td { padding:12px; text-align:left; border-bottom:1px solid #475569; }
+.status { padding:4px 8px; border-radius:6px; font-weight:bold; }
+.status.pending { background:#facc15; color:#000; }
+.status.inprogress { background:#4ade80; color:#000; }
+.status.completed { background:#22c55e; color:#000; }
+.modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); justify-content:center; align-items:center; }
+.modal-content { background:#1e293b; padding:2em; border-radius:12px; width:400px; }
+.close-btn { float:right; cursor:pointer; color:#ef4444; font-weight:bold; }
+</style>
+</head>
+<body>
+
+<div class="dashboard">
+  <aside class="sidebar">
+    <h2>EMS</h2>
+    <ul>
+      <li><a href="lead-dashboard.html"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+      <li class="active"><a href="lead-tasks.html"><i class="fa-solid fa-tasks"></i> Tasks</a></li>
+      <li><a href="lead-team.html"><i class="fa-solid fa-users"></i> Team</a></li>
+      <li><a href="lead-leaves.html"><i class="fa-solid fa-calendar"></i> Leaves</a></li>
+      <li><a href="lead-attendance.html"><i class="fa-solid fa-clipboard-check"></i> Attendance</a></li>
+      <li><a href="lead-notifications.html"><i class="fa-solid fa-bell"></i> Notifications</a></li>
+      <li><a href="lead-settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <h3>Tasks</h3>
+      <button class="btn-primary" onclick="openTaskModal()">+ Assign Task</button>
+    </header>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Task</th><th>Assigned To</th><th>Status</th></tr>
+        </thead>
+        <tbody id="taskList"></tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<!-- Task Modal -->
+<div class="modal" id="taskModal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeTaskModal()">&times;</span>
+    <h3>Assign New Task</h3>
+    <input type="text" id="taskName" placeholder="Task Name" style="width:100%; padding:8px; margin:10px 0;">
+    <input type="text" id="assignedTo" placeholder="Assign To" style="width:100%; padding:8px; margin:10px 0;">
+    <select id="taskStatus" style="width:100%; padding:8px; margin:10px 0;">
+      <option value="pending">Pending</option>
+      <option value="inprogress">In Progress</option>
+      <option value="completed">Completed</option>
+    </select>
+    <button class="btn-primary" onclick="addTask()">Assign</button>
+  </div>
+</div>
+
+<script>
+let tasks = [
+  {id:1,task:"Design Landing Page",assigned:"David Lee",status:"inprogress"},
+  {id:2,task:"Write API Documentation",assigned:"Chris Paul",status:"pending"},
+  {id:3,task:"Prepare Marketing Slides",assigned:"Emma Stone",status:"completed"}
+];
+
+function loadTasks(){
+  const list = document.getElementById("taskList");
+  list.innerHTML="";
+  tasks.forEach(t=>{
+    list.innerHTML += `<tr>
+      <td>${t.id}</td>
+      <td>${t.task}</td>
+      <td>${t.assigned}</td>
+      <td><span class="status ${t.status}">${t.status.charAt(0).toUpperCase()+t.status.slice(1)}</span></td>
+    </tr>`;
+  });
+}
+
+function openTaskModal(){ document.getElementById("taskModal").style.display="flex"; }
+function closeTaskModal(){ document.getElementById("taskModal").style.display="none"; }
+
+function addTask(){
+  const taskName = document.getElementById("taskName").value;
+  const assignedTo = document.getElementById("assignedTo").value;
+  const status = document.getElementById("taskStatus").value;
+  if(taskName && assignedTo){
+    tasks.push({id:tasks.length+1,task:taskName,assigned:assignedTo,status});
+    loadTasks();
+    closeTaskModal();
+  } else { alert("Please fill all fields"); }
+}
+
+document.addEventListener("DOMContentLoaded", loadTasks);
+</script>
+
+</body>
+</html>

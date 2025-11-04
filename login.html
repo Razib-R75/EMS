@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EMS Login</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    body.dark {
+      background-color: #0f172a;
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      color: #e2e8f0;
+    }
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1em 2em;
+      background: #1e293b;
+    }
+    .navbar a {
+      color: #e2e8f0;
+      text-decoration: none;
+      margin-left: 15px;
+    }
+    .login-container {
+      width: 380px;
+      margin: 8% auto;
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(12px);
+      padding: 2em;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    }
+    .login-container input, .login-container select {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      outline: none;
+    }
+    .login-container input:focus, .login-container select:focus {
+      border-color: #2563eb;
+    }
+    .btn-primary {
+      background: #2563eb;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 10px;
+    }
+    .error { color: #ef4444; font-size: 14px; display: none; margin-top: 8px; }
+    .shake { animation: shake 0.3s; }
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+  </style>
+</head>
+<body class="dark">
+
+  <header class="navbar">
+    <h1>EMS</h1>
+    <nav><a href="index.html">Home</a></nav>
+  </header>
+
+  <div class="login-container" id="loginBox">
+    <h2>Welcome to EMS</h2>
+    <input type="email" id="email" placeholder="Email" required>
+    <input type="password" id="password" placeholder="Password" required>
+    <select id="role">
+      <option value="admin">Admin</option>
+      <option value="lead">Team Lead</option>
+      <option value="employee">Employee</option>
+    </select>
+    <button class="btn-primary" onclick="login()">Login</button>
+    <p class="error" id="errorMsg">Invalid email or password!</p>
+  </div>
+
+  <script>
+    function login() {
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const role = document.getElementById("role").value;
+      const errorMsg = document.getElementById("errorMsg");
+      const loginBox = document.getElementById("loginBox");
+
+      const correctEmail = "test@mail.com";
+      const correctPass = "Asdfg#1234";
+
+      if(email === correctEmail && password === correctPass){
+        if(role === "admin") window.location.href = "admin-dashboard.html";
+        if(role === "lead") window.location.href = "lead-dashboard.html";
+        if(role === "employee") window.location.href = "employee-dashboard.html";
+      } else {
+        errorMsg.style.display = "block";
+        loginBox.classList.add("shake");
+        setTimeout(()=> loginBox.classList.remove("shake"), 500);
+      }
+    }
+  </script>
+
+</body>
+</html>

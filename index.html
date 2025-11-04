@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EMS - Employee Management System</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    body { margin:0; font-family: 'Poppins', sans-serif; background-color: #0f172a; color: #e2e8f0; }
+    a { text-decoration:none; color:inherit; }
+    .navbar { display:flex; justify-content:space-between; align-items:center; padding:1em 2em; background:#1e293b; }
+    .navbar ul { list-style:none; display:flex; margin:0; padding:0; }
+    .navbar li { margin-left: 20px; }
+    .navbar a:hover { color: #2563eb; }
+    .hero { text-align:center; padding:6em 2em; background: linear-gradient(135deg, #1e293b, #0f172a); }
+    .hero h1 { font-size:3em; margin-bottom:0.5em; color:#2563eb; }
+    .hero p { font-size:1.2em; color:#e2e8f0; margin-bottom:1.5em; }
+    .btn-primary { background:#2563eb; color:white; padding:12px 24px; border:none; border-radius:8px; cursor:pointer; font-size:1em; }
+    .features { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:2em; padding:4em 2em; }
+    .feature-card { background:#1e293b; padding:2em; border-radius:12px; text-align:center; box-shadow:0 6px 15px rgba(0,0,0,0.3); transition:0.3s; }
+    .feature-card:hover { transform: translateY(-5px); }
+    .feature-card i { font-size:2em; color:#2563eb; margin-bottom:1em; }
+    .feature-card h3 { margin-bottom:0.5em; }
+    .footer { background:#1e293b; text-align:center; padding:2em; margin-top:3em; color:#cbd5e1; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <h1>EMS</h1>
+    <ul>
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <h1>Welcome to EMS</h1>
+    <p>Effortless Employee Management System for Admins, Team Leads, and Employees.</p>
+    <a href="login.html" class="btn-primary">Get Started</a>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features" id="features">
+    <div class="feature-card">
+      <i class="fa-solid fa-users"></i>
+      <h3>Employee Management</h3>
+      <p>Create, assign, and track all your employees effortlessly.</p>
+    </div>
+    <div class="feature-card">
+      <i class="fa-solid fa-calendar-check"></i>
+      <h3>Attendance & Leave</h3>
+      <p>Monitor attendance, manage leave requests, and approvals easily.</p>
+    </div>
+    <div class="feature-card">
+      <i class="fa-solid fa-tasks"></i>
+      <h3>Task Management</h3>
+      <p>Assign tasks to team members and track progress in real-time.</p>
+    </div>
+    <div class="feature-card">
+      <i class="fa-solid fa-bell"></i>
+      <h3>Notifications</h3>
+      <p>Receive instant updates for leave requests, tasks, and alerts.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 EMS - Employee Management System. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

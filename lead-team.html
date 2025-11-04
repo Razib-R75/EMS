@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMS Lead - Team</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+body { margin:0; font-family:'Poppins', sans-serif; background:#0f172a; color:#e2e8f0; }
+.dashboard { display:flex; }
+.sidebar { width:220px; background:#1e293b; min-height:100vh; padding:2em 1em; }
+.sidebar h2 { color:#2563eb; margin-bottom:2em; }
+.sidebar ul { list-style:none; padding:0; }
+.sidebar li { margin:1.5em 0; }
+.sidebar a { color:#e2e8f0; text-decoration:none; display:flex; align-items:center; }
+.sidebar a i { margin-right:10px; }
+.sidebar a:hover { color:#2563eb; }
+.sidebar .active a { color:#2563eb; font-weight:bold; }
+.main-content { flex:1; padding:2em; }
+.topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:2em; }
+.btn-primary { background:#2563eb; color:white; padding:8px 16px; border:none; border-radius:6px; cursor:pointer; }
+.table-container { background:#1e293b; padding:1em; border-radius:12px; box-shadow:0 6px 15px rgba(0,0,0,0.3); overflow-x:auto; }
+table { width:100%; border-collapse:collapse; }
+thead { background:#2563eb; }
+th, td { padding:12px; text-align:left; border-bottom:1px solid #475569; }
+.modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); justify-content:center; align-items:center; }
+.modal-content { background:#1e293b; padding:2em; border-radius:12px; width:400px; }
+.close-btn { float:right; cursor:pointer; color:#ef4444; font-weight:bold; }
+</style>
+</head>
+<body>
+
+<div class="dashboard">
+  <aside class="sidebar">
+    <h2>EMS</h2>
+    <ul>
+      <li><a href="lead-dashboard.html"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+      <li><a href="lead-tasks.html"><i class="fa-solid fa-tasks"></i> Tasks</a></li>
+      <li class="active"><a href="lead-team.html"><i class="fa-solid fa-users"></i> Team</a></li>
+      <li><a href="lead-leaves.html"><i class="fa-solid fa-calendar"></i> Leaves</a></li>
+      <li><a href="lead-attendance.html"><i class="fa-solid fa-clipboard-check"></i> Attendance</a></li>
+      <li><a href="lead-notifications.html"><i class="fa-solid fa-bell"></i> Notifications</a></li>
+      <li><a href="lead-settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <h3>Team Members</h3>
+      <button class="btn-primary" onclick="openModal()">Assign Assistant Lead</button>
+    </header>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Name</th><th>Role</th><th>Status</th></tr>
+        </thead>
+        <tbody id="teamList"></tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="teamModal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeModal()">&times;</span>
+    <h3>Assign Assistant Lead</h3>
+    <select id="assistantSelect" style="width:100%; padding:8px; margin:10px 0;"></select>
+    <button class="btn-primary" onclick="assignAssistant()">Assign</button>
+  </div>
+</div>
+
+<script>
+let teamMembers = [
+  {id:101,name:"David Lee",role:"Employee",status:"active"},
+  {id:102,name:"Chris Paul",role:"Employee",status:"active"},
+  {id:103,name:"Emma Stone",role:"Employee",status:"leave"}
+];
+
+function loadTeam(){
+  const list = document.getElementById("teamList");
+  list.innerHTML="";
+  teamMembers.forEach(m=>{
+    list.innerHTML += `<tr>
+      <td>${m.id}</td>
+      <td>${m.name}</td>
+      <td>${m.role}</td>
+      <td>${m.status}</td>
+    </tr>`;
+  });
+}
+
+function openModal(){
+  const sel = document.getElementById("assistantSelect");
+  sel.innerHTML="";
+  teamMembers.forEach(m=> sel.innerHTML += `<option value="${m.id}">${m.name}</option>`);
+  document.getElementById("teamModal").style.display="flex";
+}
+function closeModal(){ document.getElementById("teamModal").style.display="none"; }
+
+function assignAssistant(){
+  const sel = document.getElementById("assistantSelect").value;
+  teamMembers = teamMembers.map(m=>{
+    if(m.id == sel) m.role="Assistant Lead";
+    return m;
+  });
+  loadTeam();
+  closeModal();
+}
+
+document.addEventListener("DOMContentLoaded", loadTeam);
+</script>
+
+</body>
+</html>

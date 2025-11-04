@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMS Admin Dashboard</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+body { margin:0; font-family:'Poppins', sans-serif; background:#0f172a; color:#e2e8f0; }
+.dashboard { display:flex; }
+.sidebar {
+  width:220px; background:#1e293b; min-height:100vh; padding:2em 1em;
+}
+.sidebar h2 { color:#2563eb; margin-bottom:2em; }
+.sidebar ul { list-style:none; padding:0; }
+.sidebar li { margin:1.5em 0; }
+.sidebar a { color:#e2e8f0; text-decoration:none; display:flex; align-items:center; }
+.sidebar a i { margin-right:10px; }
+.sidebar a:hover { color:#2563eb; }
+.sidebar .active a { color:#2563eb; font-weight:bold; }
+.main-content { flex:1; padding:2em; }
+.topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:2em; }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1.5em; margin-bottom:2em; }
+.card { background:#1e293b; padding:1.5em; border-radius:12px; box-shadow:0 6px 15px rgba(0,0,0,0.3); text-align:center; }
+.table-container { background:#1e293b; padding:1em; border-radius:12px; box-shadow:0 6px 15px rgba(0,0,0,0.3); overflow-x:auto; }
+table { width:100%; border-collapse:collapse; }
+thead { background:#2563eb; }
+th, td { padding:12px; text-align:left; border-bottom:1px solid #475569; }
+.status { padding:4px 8px; border-radius:6px; color:#000; font-weight:bold; }
+.status.active { background:#4ade80; }
+.status.leave { background:#facc15; }
+.status.blocked { background:#ef4444; }
+</style>
+</head>
+<body>
+
+<div class="dashboard">
+  <aside class="sidebar">
+    <h2>EMS</h2>
+    <ul>
+      <li class="active"><a href="admin-dashboard.html"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+      <li><a href="admin-employees.html"><i class="fa-solid fa-users"></i> Employees</a></li>
+      <li><a href="admin-teams.html"><i class="fa-solid fa-layer-group"></i> Teams</a></li>
+      <li><a href="admin-leaves.html"><i class="fa-solid fa-calendar"></i> Leaves</a></li>
+      <li><a href="lead-attendance.html"><i class="fa-solid fa-clipboard-check"></i> Attendance</a></li>
+      <li><a href="admin-notifications.html"><i class="fa-solid fa-bell"></i> Notifications</a></li>
+      <li><a href="admin-settings.html"><i class="fa-solid fa-gear"></i> Settings</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <h3>Dashboard</h3>
+      <i class="fa-solid fa-user-circle"></i>
+    </header>
+
+    <section class="cards">
+      <div class="card">
+        <h4>Total Employees</h4>
+        <p id="totalEmp">0</p>
+      </div>
+      <div class="card">
+        <h4>Active Teams</h4>
+        <p id="totalTeams">3</p>
+      </div>
+      <div class="card">
+        <h4>Pending Leaves</h4>
+        <p id="pendingLeaves">0</p>
+      </div>
+    </section>
+
+    <section class="table-container">
+      <h3>Recent Employees</h3>
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Name</th><th>Role</th><th>Status</th></tr>
+        </thead>
+        <tbody id="recentEmp"></tbody>
+      </table>
+    </section>
+  </main>
+</div>
+
+<script>
+const employees = [
+  {id:101,name:"John Wick",role:"Team Lead",status:"Active"},
+  {id:102,name:"Sarah Khan",role:"Employee",status:"Leave"},
+  {id:103,name:"David Lee",role:"Employee",status:"Active"},
+  {id:104,name:"Emma Stone",role:"Employee",status:"Active"},
+  {id:105,name:"Chris Paul",role:"Employee",status:"Active"}
+];
+
+document.addEventListener("DOMContentLoaded",()=>{
+  document.getElementById("totalEmp").textContent = employees.length;
+  document.getElementById("pendingLeaves").textContent = employees.filter(e=>e.status==="Leave").length;
+  const recent = document.getElementById("recentEmp");
+  employees.slice(0,3).forEach(e=>{
+    recent.innerHTML += `<tr><td>${e.id}</td><td>${e.name}</td><td>${e.role}</td><td><span class="status ${e.status.toLowerCase()}">${e.status}</span></td></tr>`;
+  });
+});
+</script>
+
+</body>
+</html>

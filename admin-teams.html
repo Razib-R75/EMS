@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMS Admin - Teams</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+body { margin:0; font-family:'Poppins', sans-serif; background:#0f172a; color:#e2e8f0; }
+.dashboard { display:flex; }
+.sidebar { width:220px; background:#1e293b; min-height:100vh; padding:2em 1em; }
+.sidebar h2 { color:#2563eb; margin-bottom:2em; }
+.sidebar ul { list-style:none; padding:0; }
+.sidebar li { margin:1.5em 0; }
+.sidebar a { color:#e2e8f0; text-decoration:none; display:flex; align-items:center; }
+.sidebar a i { margin-right:10px; }
+.sidebar a:hover { color:#2563eb; }
+.sidebar .active a { color:#2563eb; font-weight:bold; }
+.main-content { flex:1; padding:2em; }
+.topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:2em; }
+.btn-primary { background:#2563eb; color:white; padding:8px 16px; border:none; border-radius:6px; cursor:pointer; }
+.table-container { background:#1e293b; padding:1em; border-radius:12px; box-shadow:0 6px 15px rgba(0,0,0,0.3); overflow-x:auto; }
+table { width:100%; border-collapse:collapse; }
+thead { background:#2563eb; }
+th, td { padding:12px; text-align:left; border-bottom:1px solid #475569; }
+.modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); justify-content:center; align-items:center; }
+.modal-content { background:#1e293b; padding:2em; border-radius:12px; width:400px; }
+.close-btn { float:right; cursor:pointer; color:#ef4444; font-weight:bold; }
+</style>
+</head>
+<body>
+
+<div class="dashboard">
+  <aside class="sidebar">
+    <h2>EMS</h2>
+    <ul>
+      <li><a href="admin-dashboard.html"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+      <li><a href="admin-employees.html"><i class="fa-solid fa-users"></i> Employees</a></li>
+      <li class="active"><a href="admin-teams.html"><i class="fa-solid fa-layer-group"></i> Teams</a></li>
+      <li><a href="admin-leaves.html"><i class="fa-solid fa-calendar"></i> Leaves</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <h3>Teams</h3>
+      <button class="btn-primary" onclick="openModal()">+ Add Team</button>
+    </header>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr><th>Team ID</th><th>Team Name</th><th>Team Lead</th><th>Assistant Lead</th><th>Members</th></tr>
+        </thead>
+        <tbody id="teamList"></tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<!-- Full-screen Modal -->
+<div class="modal" id="teamModal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeModal()">&times;</span>
+    <h3>Add New Team</h3>
+    <input type="text" id="teamName" placeholder="Team Name" style="width:100%; padding:8px; margin:10px 0;">
+    <input type="text" id="teamLead" placeholder="Team Lead" style="width:100%; padding:8px; margin:10px 0;">
+    <input type="text" id="assistantLead" placeholder="Assistant Lead" style="width:100%; padding:8px; margin:10px 0;">
+    <button class="btn-primary" onclick="addTeam()">Add Team</button>
+  </div>
+</div>
+
+<script>
+let teams = [
+  {id:1,name:"Development",lead:"John Wick",assistant:"Sarah Khan",members:3},
+  {id:2,name:"Marketing",lead:"David Lee",assistant:"Chris Paul",members:2}
+];
+
+function loadTeams(){
+  const list = document.getElementById("teamList");
+  list.innerHTML="";
+  teams.forEach(t=>{
+    list.innerHTML += `<tr>
+      <td>${t.id}</td>
+      <td>${t.name}</td>
+      <td>${t.lead}</td>
+      <td>${t.assistant}</td>
+      <td>${t.members}</td>
+    </tr>`;
+  });
+}
+
+function openModal(){ document.getElementById("teamModal").style.display="flex"; }
+function closeModal(){ document.getElementById("teamModal").style.display="none"; }
+
+function addTeam(){
+  const name = document.getElementById("teamName").value;
+  const lead = document.getElementById("teamLead").value;
+  const assistant = document.getElementById("assistantLead").value;
+  if(name && lead && assistant){
+    teams.push({id:teams.length+1,name,lead,assistant,members:0});
+    loadTeams();
+    closeModal();
+  } else { alert("Please fill all fields"); }
+}
+
+document.addEventListener("DOMContentLoaded", loadTeams);
+</script>
+
+</body>
+</html>

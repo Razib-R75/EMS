@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMS Employee - Notifications</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+body { margin:0; font-family:'Poppins', sans-serif; background:#0f172a; color:#e2e8f0; }
+.dashboard { display:flex; }
+.sidebar { width:220px; background:#1e293b; min-height:100vh; padding:2em 1em; }
+.sidebar h2 { color:#2563eb; margin-bottom:2em; }
+.sidebar ul { list-style:none; padding:0; }
+.sidebar li { margin:1.5em 0; }
+.sidebar a { color:#e2e8f0; text-decoration:none; display:flex; align-items:center; }
+.sidebar a i { margin-right:10px; }
+.sidebar .active a { color:#2563eb; font-weight:bold; }
+.main-content { flex:1; padding:2em; }
+.topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:2em; }
+.table-container { background:#1e293b; padding:1em; border-radius:12px; box-shadow:0 6px 15px rgba(0,0,0,0.3); overflow-x:auto; }
+table { width:100%; border-collapse:collapse; }
+thead { background:#2563eb; }
+th, td { padding:12px; text-align:left; border-bottom:1px solid #475569; }
+.status { padding:4px 8px; border-radius:6px; font-weight:bold; }
+.status.unread { background:#facc15; color:#000; }
+.status.read { background:#4ade80; color:#000; }
+.btn-primary { background:#2563eb; color:white; padding:6px 12px; border:none; border-radius:6px; cursor:pointer; }
+</style>
+</head>
+<body>
+
+<div class="dashboard">
+  <aside class="sidebar">
+    <h2>EMS</h2>
+    <ul>
+      <li><a href="employee-dashboard.html"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+      <li><a href="employee-tasks.html"><i class="fa-solid fa-tasks"></i> Tasks</a></li>
+      <li><a href="employee-leaves.html"><i class="fa-solid fa-calendar"></i> Leaves</a></li>
+      <li><a href="employee-attendance.html"><i class="fa-solid fa-clipboard-check"></i> Attendance</a></li>
+      <li class="active"><a href="employee-notifications.html"><i class="fa-solid fa-bell"></i> Notifications</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <h3>Notifications</h3>
+    </header>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Title</th><th>Status</th><th>Action</th></tr>
+        </thead>
+        <tbody id="notifList"></tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<script>
+let notifications = [
+  {id:1,title:"Task updated by Lead",status:"unread"},
+  {id:2,title:"Meeting scheduled",status:"read"},
+  {id:3,title:"Leave approved",status:"unread"}
+];
+
+function loadNotifications(){
+  const list = document.getElementById("notifList");
+  list.innerHTML="";
+  notifications.forEach(n=>{
+    list.innerHTML += `<tr>
+      <td>${n.id}</td>
+      <td>${n.title}</td>
+      <td><span class="status ${n.status}">${n.status.charAt(0).toUpperCase()+n.status.slice(1)}</span></td>
+      <td><button class="btn-primary" onclick="markRead(${n.id})">Mark Read</button></td>
+    </tr>`;
+  });
+}
+
+function markRead(id){
+  notifications = notifications.map(n=> n.id===id ? {...n,status:"read"} : n);
+  loadNotifications();
+}
+
+document.addEventListener("DOMContentLoaded", loadNotifications);
+</script>
+
+</body>
+</html>
